@@ -249,8 +249,8 @@ class _LiveScoringScreenState extends State<LiveScoringScreen> {
                 Text('This over: ${s.thisOver.join(', ')}'),
                 Builder(builder: (_) {
                   final lines = m.overTimelines(m.current);
-                  final recent = lines.length > 3
-                      ? lines.sublist(lines.length - 3)
+                  final recent = lines.length > 2
+                      ? lines.sublist(lines.length - 2)
                       : lines;
                   return Text(
                     recent.isEmpty

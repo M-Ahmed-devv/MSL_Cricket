@@ -114,7 +114,7 @@ class MatchData {
       final x = e['x'];
       final r = e['r'] as int;
       final how = e['how'];
-      current.add('${x.isEmpty ? '' : '$x '}$r${how.isEmpty ? '' : ' W'}');
+      current.add('${x.isEmpty ? '' : '$x '}$r${how.isEmpty ? '' : ' w'}');
       final legal = x != 'wd' && x != 'nb';
       if (legal) legalBalls++;
       if (legalBalls == 6) {
