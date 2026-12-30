@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/responsive.dart';
 import '../models/match.dart';
 
 String inningsTitle(MatchData m, int i) {
@@ -45,6 +46,7 @@ class StatsTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scale = responsiveScale(context);
     return Table(
       columnWidths: const {0: FlexColumnWidth(3)},
       children: [
@@ -57,7 +59,7 @@ class StatsTable extends StatelessWidget {
                   child: Text(
                     cell,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: 12 * scale,
                       fontWeight: r == 0 ? FontWeight.w700 : FontWeight.w400,
                     ),
                   ),

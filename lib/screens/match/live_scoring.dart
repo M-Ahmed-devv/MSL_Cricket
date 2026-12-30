@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../core/colors.dart';
+import '../../core/responsive.dart';
 import '../../models/match.dart';
 import '../../providers/match_provider.dart';
 import '../../widgets/app_button.dart';
@@ -140,19 +141,23 @@ class _LiveScoringScreenState extends State<LiveScoringScreen> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
                 color: AppColors.navy, borderRadius: BorderRadius.circular(16)),
-            child: DefaultTextStyle.merge(
-              style: const TextStyle(color: AppColors.white),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('${s.runs}/${s.wickets}',
-                      style: const TextStyle(
-                          fontSize: 44, fontWeight: FontWeight.w700)),
-                  Text('${m.batTeam(m.current).name}, ${overs(s.balls)} of '
-                      '${m.totalOvers} overs'),
-                  if (m.current == 1) Text('Target ${m.innings(0).runs + 1}'),
-                ],
-              ),
+            child: Builder(
+              builder: (context) {
+                final scale = responsiveScale(context);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('${s.runs}/${s.wickets}',
+                        style: TextStyle(
+                            color: AppColors.white,
+                            fontSize: 44 * scale,
+                            fontWeight: FontWeight.w700)),
+                    Text('${m.batTeam(m.current).name}, ${overs(s.balls)} of '
+                        '${m.totalOvers} overs'),
+                    if (m.current == 1) Text('Target ${m.innings(0).runs + 1}'),
+                  ],
+                );
+              },
             ),
           ),
           const SizedBox(height: 8),

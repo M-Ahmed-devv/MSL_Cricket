@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../core/colors.dart';
+import '../../core/responsive.dart';
 import '../../models/match.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/app_card.dart';
@@ -23,9 +24,14 @@ class MatchResultScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           AppCard(
-              child: Text(match.result,
-                  style: const TextStyle(
-                      fontSize: 20, fontWeight: FontWeight.w700))),
+              child: Builder(
+                  builder: (context) {
+                    final scale = responsiveScale(context);
+                    return Text(match.result,
+                        style: TextStyle(
+                            fontSize: 20 * scale, fontWeight: FontWeight.w700));
+                  },
+              )),
           AppCard(child: Text(inningsTitle(match, 0))),
           AppCard(child: Text(inningsTitle(match, 1))),
           AppButton(

@@ -6,9 +6,14 @@ class PlayerStats {
   final Set<MatchData> matches = {};
   final Set<String> teams = {};
   int runs = 0, balls = 0, highest = 0, wickets = 0;
+  int bowlingBalls = 0, bowlingRuns = 0;
 
   String get strikeRate =>
       balls == 0 ? '-' : (runs * 100 / balls).toStringAsFixed(0);
+
+  String get economy => bowlingBalls == 0
+      ? '-'
+      : (bowlingRuns * 6 / bowlingBalls).toStringAsFixed(2);
 }
 
 /// Counts a match for a player only if they batted or bowled in it.
@@ -32,7 +37,12 @@ List<PlayerStats> playerStats(List<MatchData> finished) {
         p.balls += b.balls;
         if (b.runs > p.highest) p.highest = b.runs;
       });
-      innings.bowling.forEach((id, b) => of(id).wickets += b.wickets);
+      innings.bowling.forEach((id, b) {
+        final p = of(id);
+        p.wickets += b.wickets;
+        p.bowlingBalls += b.balls;
+        p.bowlingRuns += b.runs;
+      });
     }
   }
   return all.values.toList()..sort((a, b) => b.runs.compareTo(a.runs));

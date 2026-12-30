@@ -118,12 +118,12 @@ class MatchData {
       final legal = x != 'wd' && x != 'nb';
       if (legal) legalBalls++;
       if (legalBalls == 6) {
-        overLines.add(current);
+        overLines.add(List.from(current));
         current.clear();
         legalBalls = 0;
       }
     }
-    if (current.isNotEmpty) overLines.add(current);
+    if (current.isNotEmpty) overLines.add(List.from(current));
     return overLines;
   }
 

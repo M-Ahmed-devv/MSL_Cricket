@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../core/responsive.dart';
 import '../../models/match.dart';
 import '../../widgets/app_card.dart';
 import '../../widgets/stats_table.dart';
@@ -10,6 +11,7 @@ class ScorecardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scale = responsiveScale(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Match Scorecard')),
       body: ListView(
@@ -17,8 +19,8 @@ class ScorecardScreen extends StatelessWidget {
         children: [
           for (var i = 0; i <= match.current; i++) ...[
             Text(inningsTitle(match, i),
-                style:
-                    const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                style: TextStyle(
+                    fontSize: 18 * scale, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             AppCard(child: StatsTable(rows: battingRows(match, i))),
             AppCard(child: Text('Extras: ${match.innings(i).extras}')),

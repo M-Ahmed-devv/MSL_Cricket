@@ -16,22 +16,34 @@ Future<Uint8List> buildMatchPdf(MatchData m) async {
   );
   final title = pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold);
 
-  doc.addPage(
-    pw.MultiPage(
-      pageFormat: PdfPageFormat.a4,
-      build: (_) => [
-        pw.Text('Mahar Super League', style: title),
-        pw.Text(m.result, style: title),
-        for (var i = 0; i < 2; i++) ...[
-          pw.SizedBox(height: 14),
-          pw.Text(inningsTitle(m, i), style: title),
-          pw.TableHelper.fromTextArray(data: battingRows(m, i)),
-          pw.Text('Extras: ${m.innings(i).extras}'),
-          pw.SizedBox(height: 6),
-          pw.TableHelper.fromTextArray(data: bowlingRows(m, i)),
+  // If this is a super over match, first show the original tied match
+  final matches = <MatchData>[];
+  if (m.superOverOf != null) matches.add(m.superOverOf!);
+  matches.add(m);
+
+  for (final match in matches) {
+    final isSuperOver = match == m && m.superOverOf != null;
+    doc.addPage(
+      pw.MultiPage(
+        pageFormat: PdfPageFormat.a4,
+        build: (_) => [
+          pw.Text('Mahar Super League', style: title),
+          pw.Text(
+            isSuperOver ? 'Super Over' : 'Match Result',
+            style: title,
+          ),
+          pw.Text(match.displayResult, style: title),
+          for (var i = 0; i < 2; i++) ...[
+            pw.SizedBox(height: 14),
+            pw.Text(inningsTitle(match, i), style: title),
+            pw.TableHelper.fromTextArray(data: battingRows(match, i)),
+            pw.Text('Extras: ${match.innings(i).extras}'),
+            pw.SizedBox(height: 6),
+            pw.TableHelper.fromTextArray(data: bowlingRows(match, i)),
+          ],
         ],
-      ],
-    ),
-  );
+      ),
+    );
+  }
   return doc.save();
 }

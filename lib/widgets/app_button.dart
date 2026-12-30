@@ -31,7 +31,14 @@ class AppButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
         ),
       ),
-      child: Text(text, style: const TextStyle(fontWeight: FontWeight.w600)),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          text,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+          maxLines: 1,
+        ),
+      ),
     );
     if (tooltip != null) {
       button = Tooltip(message: tooltip, child: button);

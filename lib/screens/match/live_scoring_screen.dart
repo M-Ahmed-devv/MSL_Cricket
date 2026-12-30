@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/colors.dart';
+import '../../core/responsive.dart';
 import '../../models/match.dart';
 import '../../providers/match_provider.dart';
 import '../../widgets/app_button.dart';
@@ -214,15 +215,18 @@ class _LiveScoringScreenState extends State<LiveScoringScreen> {
               color: AppColors.navy,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: DefaultTextStyle.merge(
-              style: const TextStyle(color: AppColors.white),
-              child: Column(
+        child: DefaultTextStyle.merge(
+          style: const TextStyle(color: AppColors.white),
+          child: Builder(
+            builder: (context) {
+              final scale = responsiveScale(context);
+              return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     '${s.runs}/${s.wickets}',
-                    style: const TextStyle(
-                      fontSize: 44,
+                    style: TextStyle(
+                      fontSize: 44 * scale,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
@@ -235,8 +239,10 @@ class _LiveScoringScreenState extends State<LiveScoringScreen> {
                     Text('Remaining ${m.innings(0).runs + 1 - s.runs}'),
                   ],
                 ],
-              ),
-            ),
+              );
+            },
+          ),
+          ),
           ),
           const SizedBox(height: 8),
           AppCard(
