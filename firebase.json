@@ -1,0 +1,1 @@
+{"flutter":{"platforms":{"android":{"default":{"projectId":"msl-cricket","appId":"1:483336882708:android:a97314735ab5de0f39f501","fileOutput":"android/app/google-services.json"}},"dart":{"lib/firebase_options.dart":{"projectId":"msl-cricket","configurations":{"android":"1:483336882708:android:a97314735ab5de0f39f501","web":"1:483336882708:web:db6b14778615958d39f501"}}}}}}

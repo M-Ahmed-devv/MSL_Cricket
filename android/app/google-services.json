@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "483336882708",
+    "project_id": "msl-cricket",
+    "storage_bucket": "msl-cricket.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:483336882708:android:a97314735ab5de0f39f501",
+        "android_client_info": {
+          "package_name": "com.example.msl_cricket"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAZQL0EXOCh1FgHAifuOqzGjYIfv1Sdwj0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
